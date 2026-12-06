@@ -4,6 +4,23 @@ Dates are in Asia/Shanghai (`UTC+8`).
 
 ---
 
+## 2026-12-06 · Windows Milestone W1.1: Post-Audit Silent-Bug Fixes, GeRE-Exact Fused NVRTC CUDA Export Pipeline & 960px Concurrent CUDA YuNet
+
+See full engineering details in [docs/MODIFICATION_REPORT_2026-12-06.md](docs/MODIFICATION_REPORT_2026-12-06.md).
+
+- **Windows Hardware Probe & Memory-Pressure Fixes (`2026-12-02` – `2026-12-06`)**:
+  - Fixed silent CUDA GPU / VRAM probe masking in `probe.py` by adding `GlobalMemoryStatusEx`-backed `win_hw.total_ram_bytes()`, isolating CPU / RAM / GPU detection into independent fault-tolerant blocks, making `psutil` optional across `win_hw` and `win_plugins`, and declaring explicit 64-bit Win32 `HANDLE` `ctypes` signatures on process liveness checks.
+  - Fixed `memory_broker.py` Windows `vm_pressure_level()` to read `MemoryStatus.pressure_level` (`1 / 2 / 4`) with `MemoryStatus.pressure` alias support.
+- **GeRE-Exact Fused NVRTC CUDA Darkroom Export (`photo_cull/edit/accel_cuda.py` & `export.py`)**:
+  - Implemented 9 `gere_fused_{uint16|uint8|float32}_to_{uint8|uint16|float32}` NVRTC `RawKernel`s matching flagship `edit/render.py` 100% (`PP_TO_SRGB`, `0.55` exponential `base_tone`, circular Leica lens vignette `11874/11699/11141/11672`, 1D tone LUT, saturation/vibrance, 3-channel spline curves, tetrahedral `[r,g,b]` 3D `.cube` LUT + `amount`, monochrome, 2-phase fused `clarity`, and GPU-side `uint8`/`uint16` quantization).
+  - Wired `edit/export.py` directly (`<= 25 MP` single-pass dispatch when GPU budget `>= 4 GiB`), bridged `win_accel_cuda.render_gere_fused()`, and separated `_FusedCompileError` from transient runtime OOM. Verified `9/9` kernels under `clang++ -Wall -Wextra -Werror` (`94.1–109.9 dB` vs CPU, `109.4–148.1 dB` vs Apple Metal).
+- **960px Dynamic-Shape Concurrent CUDA YuNet (`photo_cull/cull/detect/cuda_yunet.py`)**:
+  - Upgraded default detection scale from `640px` to **`960px`** with aspect-preserving 32-aligned padding (`0.0 px` delta vs OpenCV `FaceDetectorYN`) + `cudnn_conv_algo_search=HEURISTIC`, and replaced the single global session lock with a VRAM-adaptive (`1–4` sessions) lazy `LifoQueue` pool and deadlock-safe `release_sessions()`.
+- **Companion Film Lab Cross-Platform Thumbnail Fix (`Photo-cull-GeRE-film`, `win-cuda-port`)**:
+  - Restricted `_quartz_thumbnail()` strictly to camera RAW and `.heic/.heif/.hif` so JPEG/PNG/TIFF thumbnails preserve curve-aware `float32` linear-light scaling and embedded / Adobe RGB ICC profiles (`30/30` stub + `54/54` `--real` passed).
+
+---
+
 ## 2026-12-02 · Windows Milestone W1: Full RTX CUDA Film Lab Port, Host Compatibility Layer, Multi-Camera Benchmarks & Audited Color-Science Preview Pipeline
 
 ### 1. Windows Host Compatibility Layer (`win_host_compat`, 14/14 Tests Passed)

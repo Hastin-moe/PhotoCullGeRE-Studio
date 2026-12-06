@@ -8,7 +8,7 @@ Built in parallel with the Apple Silicon (`macOS arm64`) flagship edition, the W
 - **Windows Multi-Camera Benchmarks**: [docs/BENCHMARK_WIN.md](docs/BENCHMARK_WIN.md)
 - **Companion Film Lab CUDA Port (GPLv3)**: [docs/FILM_LAB_CUDA.md](docs/FILM_LAB_CUDA.md) · [`Photo-cull-GeRE-film` (`win-cuda-port`)](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port)
 - **macOS → Windows Porting Guide**: [docs/PORTING_GUIDE.md](docs/PORTING_GUIDE.md)
-- **Engineering Worklog**: [docs/WORKLOG.md](docs/WORKLOG.md)
+- **Engineering Worklog**: [docs/WORKLOG.md](docs/WORKLOG.md) · **Latest Audit & Modification Report (`2026-12-06`)**: [docs/MODIFICATION_REPORT_2026-12-06.md](docs/MODIFICATION_REPORT_2026-12-06.md)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
 - **Repository Guide**: [REPO_GUIDE.md](REPO_GUIDE.md)
 

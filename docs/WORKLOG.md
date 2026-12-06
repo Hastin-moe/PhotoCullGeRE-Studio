@@ -4,7 +4,20 @@ Summary of Windows port engineering milestones, automated verification results, 
 
 ---
 
-## Current Verification Matrix (`2026-12-02` · Milestone W1)
+## Milestone W1.1 Audit & Core Integration (`2026-12-06`)
+
+Full report: [MODIFICATION_REPORT_2026-12-06.md](MODIFICATION_REPORT_2026-12-06.md)
+
+| Verification Target | Test Command / Scope | Result | Key Evidence |
+| --- | --- | :-: | --- |
+| **Fused NVRTC CUDA Export Kernels** | 9 `gere_fused_*` kernels (`clang++ -std=c++17 -Wall -Wextra -Werror` + compiled parity) | **`9/9 PASS`** | `94.1–109.9 dB` vs CPU `render.py`, `109.4–148.1 dB` vs Apple Metal (including Leica `11874/11672/11141` circular vignette, `33³` tetrahedral LUT, 2-phase clarity, transient-OOM recovery) |
+| **960px Concurrent CUDA YuNet** | `test_win_cuda_and_yunet.py` + real ONNX `face_detection_yunet_2023mar.onnx` | **`4/4 PASS`** | `960px` aspect-preserving 32-aligned input (`0.0 px` delta vs `FaceDetectorYN`), VRAM-adaptive `1–4` lazy session pool, deadlock-safe `release_sessions()` |
+| **Windows Probe & MemoryBroker Fixes** | `test_win_audit_fixes.py` + core regression suites (9 files) + `check_i18n.py` | **`53/53 PASS`** | Fault-isolated GPU/RAM/CPU Win32 probes, 64-bit `HANDLE` signatures, `NORMAL/WARN/CRITICAL` `vm_pressure`, `0` i18n issues across 5 languages × 1,114 keys |
+| **Film Lab (`win-cuda-port`) ICC Fix** | `tests/run.py` + `tests/run.py --real` | **`30/30` + `54/54 PASS`** | `_quartz_thumbnail()` restricted to RAW/HEIC; JPEG/PNG/TIFF preserve linear-light scaling & embedded/Adobe RGB ICC |
+
+---
+
+## Baseline Verification Matrix (`2026-12-02` · Milestone W1)
 
 | Verification Target | Test Command / Scope | Result | Key Evidence |
 | --- | --- | :-: | --- |
