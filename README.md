@@ -1,73 +1,47 @@
-# PhotocullGeRE for Windows (`Photo-cull-GeRE-for-win-release`)
+# GeRE-Studio-Win（Windows 11 + NVIDIA CUDA 版文档与基准枢纽）
 
-**`PhotocullGeRE for Windows`** is the Windows 11 (`x86_64`) + **NVIDIA CUDA (RTX)** + **Edge WebView2** native port of **[`PhotocullGeRE`](https://github.com/Hastin-moe/Photo-cull-GeRE)** — a photography culling, DIT ingest, real-time `RGBA16F` color grading, and spectral film darkroom studio.
+**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Built in parallel with the Apple Silicon (`macOS arm64`) flagship edition, the Windows edition preserves the unified single-port local gateway, zero-chroma CIE $L^*$ darkroom UI, 5-language localization (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`), `DCIM` 100% zero-write memory-card protection, and strict **Protocol v1.1** process isolation for the companion GPLv3 Spectral Film Lab — while replacing every Apple-only hardware layer with native **Win32 hybrid P/E-core scheduling**, **CuPy NVRTC CUDA kernels**, **ONNX Runtime CUDA**, and **Microsoft Edge WebView2**.
+**GeRE-Studio-Win**（原 `Photo-cull-GeRE-for-win-release`）是 **[`GeRE-Studio`](https://github.com/Hastin-moe/GeRE-Studio)** 面向 **Windows 11（`x86_64`）+ NVIDIA CUDA（RTX）+ Microsoft Edge WebView2** 平台的原生架构文档、多机身真实原片基准报告与过渡发布仓库。
 
-- **Architecture Whitepaper**: [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Windows Multi-Camera Benchmarks**: [docs/BENCHMARK_WIN.md](docs/BENCHMARK_WIN.md)
-- **Companion Film Lab CUDA Port (GPLv3)**: [docs/FILM_LAB_CUDA.md](docs/FILM_LAB_CUDA.md) · [`Photo-cull-GeRE-film` (`win-cuda-port`)](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port)
-- **macOS → Windows Porting Guide**: [docs/PORTING_GUIDE.md](docs/PORTING_GUIDE.md)
-- **Engineering Worklog**: [docs/WORKLOG.md](docs/WORKLOG.md) · **Latest Audit & Modification Report (`2026-12-06`)**: [docs/MODIFICATION_REPORT_2026-12-06.md](docs/MODIFICATION_REPORT_2026-12-06.md)
-- **Changelog**: [CHANGELOG.md](CHANGELOG.md)
-- **Repository Guide**: [REPO_GUIDE.md](REPO_GUIDE.md)
+与 macOS Apple Silicon 旗舰版共享同一套单端口本地网关、零色偏 CIE $L^*$ 暗房界面、五语本地化（`zh-CN / zh-TW / en / ja / ko`）、相机存储卡 `DCIM` 100% 零写入保护，以及与独立光谱胶片暗房 **[`GeRE-Film`](https://github.com/Hastin-moe/GeRE-Film)**（GPLv3）的跨进程 `Protocol v1.1+` 隔离协议；同时将底层硬件层全面替换为 **Win32 大小核精确调度（`W0–W3`）**、**CuPy 融合 NVRTC CUDA C 导出内核**、**ONNX Runtime CUDA 960px 并发人脸/人眼检测池**与 **Edge WebView2 `RGBA16F` 实时暗房**。
 
 ---
 
-## Ecosystem & Related Repositories
+## 跨平台底层架构映射与实机验证表现（i9-13900KF + RTX 4090）
 
-| Repository | Platform / Role | Visibility | License |
-| --- | --- | :-: | :-: |
-| **[`Hastin-moe/Photo-cull-GeRE-for-win-release`](https://github.com/Hastin-moe/Photo-cull-GeRE-for-win-release)** *(this repo)* | Windows 11 + CUDA docs, benchmarks & release archives | Public | Proprietary |
-| **[`Hastin-moe/Photo-cull-GeRE-for-win-srs`](https://github.com/Hastin-moe/Photo-cull-GeRE-for-win-srs)** | Windows host compatibility layer (`win_host_compat`), CUDA darkroom & test/benchmark source | Private | Proprietary |
-| **[`Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port)** (`win-cuda-port`) | Independent Spectral Film Lab plugin (Apple Metal + **NVIDIA CUDA**) | Public | **GPLv3** |
-| **[`Hastin-moe/Photo-cull-GeRE`](https://github.com/Hastin-moe/Photo-cull-GeRE)** | Flagship macOS Apple Silicon docs & Pre-A releases | Public | Proprietary |
-| `Hastin-moe/Photo-cull-GeRE-src` | Flagship macOS Apple Silicon main-app source | Private | Proprietary |
-
----
-
-## Lineage & Tribute
-
-`PhotocullGeRE for Windows` carries forward the product design, photography domain craft, and open plugin ecosystem established by:
-- **[`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE)** & **[`Photo-cull-GeRE`](https://github.com/Hastin-moe/Photo-cull-GeRE)** (Apple Silicon flagship architecture);
-- **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** by **Andrea Volpato** (KTH Royal Institute of Technology; `GPL-3.0-or-later`, spectral datasets `CC BY-SA 4.0`, pinned commit `3bb2c2d`) powering the independent GPLv3 Film Lab plugin.
+| 子系统 | macOS Apple Silicon (`GeRE-Studio`) | Windows 11 + NVIDIA CUDA (`GeRE-Studio-Win`) | 实机验证结果 |
+| :--- | :--- | :--- | :--- |
+| **大小核调度与内存门控** | `sysctl`（`S0–S3`）+ `pthread` QoS + `vm_pressure` | Win32 `GetLogicalProcessorInformationEx` 精确识别 P/E 核掩码（**`W0–W3`**）+ `GlobalMemoryStatusEx` | 913 张多机身真实原片（23.49 GB）全链路技术选片 **`31.46 s`（`29.02 张/秒`）** |
+| **人脸与闭眼检测** | Apple Vision ANE + 960px YuNet 回填 | **960px 动态 32 对齐 ONNX Runtime CUDA 有界并发 Session 池**（按显存自适应 1–4 路） | 与 OpenCV `FaceDetectorYN` 框/眼点 **`0.0 px` 零偏差**，8 线程并发不串行无死锁 |
+| **桌面宿主与实时暗房** | `PyObjC` + Apple `WKWebView` | **`pywebview`（Edge WebView2）** + ANGLE WebGL2 `RGBA16F` 着色器（`~1.2 ms`） | 桌面宿主 `6/6` 自检全通，保留 39 款内置 3D LUT 与 sRGB 超色域警告 |
+| **全尺寸色彩与 3D LUT 导出** | MLX Metal 分条导出（60.1MP `.DNG` `718.5 ms`） | **9 组与主程序 100% 数学对齐的融合 NVRTC CUDA C 内核**（寄存器内一次完成白平衡/暗角/曲线/33³ 四面体 LUT/量化） | 徕卡 60.4MP `.DNG` **`102.41 ms`**（`uint8`，较 Mac 快 `7.0×`）/ **`151.28 ms`**（`uint16`），vs Metal **`109–148 dB`** |
+| **独立光谱胶片暗房 (`GeRE-Film`)** | MLX Metal + CoreImage RAW | 统一 `hal/xp.py`（CuPy CUDA + 自定义 `RawKernel` + `cuFFT`） | **`54/54` `--real` 对齐测试全通**；60.4MP `.DNG` 光谱全精导出 **`4.22 s`** |
+| **存储卡安全与视频归档** | APFS `clonefile` + `DCIM` 零写入 | Win32 卷标识别 `DCIM` 100% 零写入保护 + 同盘硬链接 / 跨盘安全拷贝 `VIDEO/` 归档 | 双进程 `Protocol v1.1` CUDA 交接与存储卡零写入实测通过 |
 
 ---
 
-## Architecture Mapping: Apple Silicon (`GeRE`) vs. Windows (`GeRE-Win`)
+## 系统要求（Windows 目标环境）
 
-| Subsystem | macOS Apple Silicon (`Photo-cull-GeRE`) | Windows 11 x86_64 (`Photo-cull-GeRE-for-win`) | Verified Real-Hardware Impact (i9-13900KF + RTX 4090) |
-| --- | --- | --- | --- |
-| **Hardware Profiling & Scheduling** | `sysctl` / `ioreg` (`S0–S3`), `pthread` P/E QoS, `vm_pressure` | Win32 `GetLogicalProcessorInformationEx` (`EfficiencyClass` exact P/E masks, **`W0–W3`**), `SetThreadPriority` + `SetThreadAffinityMask`, `GlobalMemoryStatusEx` (`NORMAL`/`WARN`/`CRITICAL`) + `gere-busy.json` | Exact 8P/16T + 16E/16T detection on hybrid Intel CPUs; 913 multi-camera RAW/JPG originals (23.49 GB) culled in **`31.46 s`** (`29.02 photos/s`) |
-| **Desktop Host & WebGL2 Darkroom** | `PyObjC` + Apple `WKWebView` | **`pywebview` (`edgechromium` / Edge WebView2)** with ANGLE D3D11/Vulkan WebGL2 `RGBA16F`, native STA folder picker, and close-guard hook | Full `6/6` desktop selftest pass; preserves zero-build frontend & `/api/view/sync` |
-| **Darkroom Full-Res Color & 3D LUT Export** | MLX Metal (`accel_metal.py`, 60.1 MP `.DNG`: `718.5 ms`) | **CuPy NVRTC Fused CUDA Kernel** (`win_accel_cuda.py`): direct `uint16` upload, VRAM-cached Bradford matrix + 1D tone LUT + 33³ `.cube` 3D LUT, GPU-side `uint8`/`uint16` quantization | Leica 60.4 MP `.DNG`: **`102.41 ms`** (`uint8`, `590.0 MP/s`, **`7.0×` faster than Mac**) / **`151.28 ms`** (`uint16`, `max Δ = 0.000008`, **`PSNR 107.12 dB`**) |
-| **Spectral Film Lab (GPLv3 Plugin)** | MLX Metal (`Photo-cull-GeRE-film` `1.0-beta-GeRE`, 60 MP: `~15.4 s`) | Unified `accel/xp.py` (Metal + **CuPy CUDA**) + 3 custom CUDA `RawKernel`s (modal IIR Gaussian, counter-based Poisson/emulsion grain, 2-scale à-trous RAW chroma NR) + `cuFFT` diffusion + selectable **`4:4:4 / 4:2:2 / 4:2:0`** chroma subsampling | **`53/53` `--real` parity tests passed** (0 failures, 0 skips); 60.4 MP `.DNG` full spectral export **`4.22 s`** (`14.30 MP/s`, **`3.65×` faster than M4 Pro**); 50 MP `.JPG` inspect **`0.32 ms`** |
-| **Card Safety & Plugin Isolation** | APFS `clonefile` + `/Applications/*.app` Protocol v1.1 discovery | Win32 `GetVolumeInformationW` volume-label `DCIM` zero-write protection, NTFS same-volume hardlink / forced `DCIM` safe `copy2` `VIDEO/` archiver, `CREATE_NO_WINDOW` Protocol v1.1 bundle discovery | Verified E2E dual-process `/ping` + `/api/perf` CUDA handoff & 100% zero-write `DCIM` enforcement |
+- **操作系统**：Windows 11 64 位（推荐 Build 22000 及以上，系统自带 Edge WebView2 Runtime）。
+- **显卡（推荐）**：NVIDIA GeForce RTX 20 / 30 / 40 / 50 系列（驱动 ≥ 560；运行环境内自带 CUDA 12.9 运行时 DLL，**无需用户单独安装庞大的 CUDA Toolkit**）。无 NVIDIA 显卡的机器自动平滑回退至多核 CPU 管线（`--selftest` 不报错）。
+- **内存**：最低 16 GB（`W1`）；处理 50–60MP 全画幅 RAW 推荐 32–64 GB 内存 + ≥ 12 GB 显存（`W2–W3`）。
 
 ---
 
-## Current Milestone Status (`Win-Pre-A · Foundation & CUDA Parity`)
+## GeRE-Studio 家族仓库与文档索引
 
-| Track | Status | Verification Evidence |
-| --- | --- | --- |
-| **Windows Python 3.13 + Self-Contained CUDA 12.9 Runtime** | Verified | `CPython 3.13.18` (`uv`), 54 native `win_amd64` binary wheels + `spektrafilm 0.3.4`, zero standalone CUDA Toolkit required (`8/8` env selftest) |
-| **Windows Host Compatibility Layer (`win_host_compat`)** | Verified | `14/14` unit & RTX 4090 accuracy tests passed; `6/6` Edge WebView2 desktop selftest passed |
-| **Film Lab Windows + CUDA Port (`Photo-cull-GeRE-film`)** | Verified | `--selftest 8/8`, stub suite `30/30`, full `--real` RTX 4090 parity suite `53/53`, E2E Protocol v1.1 handoff passed |
-| **Multi-Camera Real-Media Non-AI Benchmark** | Verified | 913 real originals (`23.49 GB`: Leica M11 `.DNG`, Sony α1 II `.ARW`, Panasonic `.RW2+.JPG` + 20 videos, 50 MP `.JPG`) — [docs/BENCHMARK_WIN.md](docs/BENCHMARK_WIN.md) |
-| **Full Main App Binary Release (`.exe` Installer)** | Planned (Next Stage) | Pending integration of `win_host_compat` into main app source repository |
+| 仓库 | 定位说明 | 可见性 | 许可协议 |
+| :--- | :--- | :---: | :---: |
+| [`Hastin-moe/GeRE-Studio`](https://github.com/Hastin-moe/GeRE-Studio) | 家族跨平台（macOS + Windows）统一文档、架构白皮书与发布总枢纽 | Public | 专有许可 |
+| [`Hastin-moe/GeRE-Studio-Core`](https://github.com/Hastin-moe/GeRE-Studio-Core) | 主程序统一跨平台私有核心源码仓 | Private | 专有许可 |
+| **[`Hastin-moe/GeRE-Studio-Win`](https://github.com/Hastin-moe/GeRE-Studio-Win)** *(本仓库)* | **Windows 11 + NVIDIA CUDA 专项文档、多机身基准测试与过渡发布仓** | Public | 专有许可 |
+| [`Hastin-moe/GeRE-Studio-Win-Core`](https://github.com/Hastin-moe/GeRE-Studio-Win-Core) | Windows 过渡期私有适配源码仓（逐步并入 `GeRE-Studio-Core`） | Private | 专有许可 |
+| [`Hastin-moe/GeRE-Film`](https://github.com/Hastin-moe/GeRE-Film) | 独立自启动物理光谱胶片暗房工作站（Mac Metal + Win CUDA 单仓统一） | Private | **GPL-3.0-or-later** |
+| [`Hastin-moe/GeRE-Film-Legacy`](https://github.com/Hastin-moe/GeRE-Film-Legacy) | 早期插件模式公开历史归档仓（含 `win-cuda-port` 历史分支） | Public | **GPL-3.0-or-later** |
 
----
+- [仓库说明](仓库说明.md) · [Windows 架构白皮书 (`ARCHITECTURE.md`)](ARCHITECTURE.md) · [多机身实测基准 (`docs/BENCHMARK_WIN.md`)](docs/BENCHMARK_WIN.md) · [2026-12-06 审查修改报告 (`docs/MODIFICATION_REPORT_2026-12-06.md`)](docs/MODIFICATION_REPORT_2026-12-06.md) · [移植指南 (`docs/PORTING_GUIDE.md`)](docs/PORTING_GUIDE.md) · [更新日志 (`CHANGELOG.md`)](CHANGELOG.md)
 
-## System Requirements (Windows Target)
+## 许可证与致谢
 
-- **OS**: Windows 11 (`64-bit x86_64`, Build 22000+ recommended; Microsoft Edge WebView2 Runtime pre-installed)
-- **GPU (Recommended)**: NVIDIA GeForce RTX 20/30/40/50 series (CUDA Driver ≥ 560; self-contained CUDA 12.9 runtime DLLs bundled inside `.venv` — no separate CUDA Toolkit installation required). Non-NVIDIA systems automatically fall back to multi-core CPU (`numba` / `spektrafilm` reference).
-- **Memory**: 16 GB RAM minimum (`W1`); 32–64 GB RAM + ≥ 12 GB VRAM recommended (`W2–W3`) for 50–60 MP RAW workflows.
-
----
-
-## License
-
-`PhotocullGeRE for Windows` is proprietary software (`Copyright (c) 2026 Hastin-moe. All rights reserved.`). See [LICENSE](LICENSE).
-
-The companion Spectral Film Lab (`Photo-cull-GeRE-film`, powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato) is an independent program licensed under **GNU GPL v3.0 or later** and is kept strictly process-isolated over **Protocol v1.1** (`Mere Aggregation` when distributed side-by-side). Its complete GPLv3 source code is published independently at [`https://github.com/Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film).
+`GeRE-Studio-Win` 主程序文档归属专有软件体系（`Copyright (c) 2026 Hastin-moe. All rights reserved.`，见 [LICENSE](LICENSE)），整体工作流致敬 [`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE)。配套独立胶片暗房 [`GeRE-Film`](https://github.com/Hastin-moe/GeRE-Film)（基于 Andrea Volpato 的 [spektrafilm](https://github.com/andreavolpato/spektrafilm)）采用 **GPL-3.0-or-later** 独立授权。
