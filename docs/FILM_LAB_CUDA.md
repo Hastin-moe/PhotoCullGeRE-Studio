@@ -1,6 +1,6 @@
-# Companion Plugin: `Photo-cull-GeRE-film` Windows + NVIDIA CUDA Port (GPLv3)
+# Companion Film Lab: Windows + NVIDIA CUDA Port (GPLv3)
 
-**`Photo-cull-GeRE-film`** (`1.0-beta-GeRE`, licensed under **GNU GPL v3.0 or later**, powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato) remains a strictly independent, process-isolated repository at **[`Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film)**. Its Windows + NVIDIA CUDA support is developed on the dedicated `win-cuda-port` branch while keeping Apple Silicon MLX Metal support 100% intact.
+The companion spectral film lab (originally `Photo-cull-GeRE-film` `1.0-beta-GeRE`, now superseded by standalone **`GeRE-Film 2.0`** — licensed under **GNU GPL v3.0 or later**, powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato) remains strictly independent and process-isolated from proprietary host apps (see [`PhotoCull-Roadmap`](https://github.com/Hastin-moe/PhotoCull-Roadmap) for the current release plan; the legacy 1.0 plugin repo is privately archived). Its unified GPU backend keeps Apple Silicon MLX Metal and Windows NVIDIA CUDA support 100% intact.
 
 ---
 

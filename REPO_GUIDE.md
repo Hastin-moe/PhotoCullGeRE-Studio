@@ -1,16 +1,17 @@
-# Repository Guide (`Photo-cull-GeRE-for-win-release`)
+# Repository Guide (`PhotoCullGeRE-Studio`)
 
-This public repository stores **documentation, architecture whitepapers, Windows multi-camera benchmarks, porting guides, and future Windows Release binaries** for **`PhotocullGeRE for Windows`**.
+This public repository stores **documentation, architecture whitepapers, Windows multi-camera benchmarks, porting guides, and future Windows Release binaries** for **`PhotoCullGeRE Studio`** (Windows 11-only high-power NVIDIA workstation, formerly `GeRE-Studio-Win`).
 
-## Repository Separation
+## Ecosystem Repository Separation (`2026-12-29` Streamlined Architecture)
 
 | Repository | Visibility | Purpose |
 | --- | :-: | --- |
-| **[`Hastin-moe/Photo-cull-GeRE-for-win-release`](https://github.com/Hastin-moe/Photo-cull-GeRE-for-win-release)** *(this repo)* | Public | Public-facing Windows documentation, architecture whitepaper, real-hardware RTX benchmark reports, porting notes, and future Windows Release archives. Contains **zero proprietary source code**, **zero GPLv3 code**, and **zero secrets/passcodes**. |
-| **[`Hastin-moe/Photo-cull-GeRE-for-win-srs`](https://github.com/Hastin-moe/Photo-cull-GeRE-for-win-srs)** *(private Windows source repo)* | Private | Windows host compatibility layer (`win_host_compat/`), Windows environment/benchmark harnesses, and (once merged) the Windows main application source code & packaging specs. |
-| **[`Hastin-moe/Photo-cull-GeRE`](https://github.com/Hastin-moe/Photo-cull-GeRE)** | Public | Flagship Apple Silicon (`macOS arm64`) documentation & Pre-A releases (`Pre-A-GeRE-G2`). |
-| `Hastin-moe/Photo-cull-GeRE-src` | Private | Flagship Apple Silicon (`macOS arm64`) main application source code. |
-| **[`Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port)** | Public (GPLv3) | Independent Spectral Film Lab plugin (`1.0-beta-GeRE`, powered by `spektrafilm`), licensed under GNU GPL v3.0 or later and strictly process-isolated via Protocol v1.1. Windows + NVIDIA CUDA support lives on its dedicated [`win-cuda-port`](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port) branch. |
+| **[`Hastin-moe/PhotoCull-Roadmap`](https://github.com/Hastin-moe/PhotoCull-Roadmap)** | Public (Read-Only) | Single 5-language master roadmap, open `Protocol v1.1+`, and `M0–M6` ecosystem chronicle. |
+| **[`Hastin-moe/PhotoCullGeRE-Studio`](https://github.com/Hastin-moe/PhotoCullGeRE-Studio)** *(this repo)* | Public | Public-facing Windows 11 high-power NVIDIA documentation, architecture whitepaper, real-hardware RTX benchmark reports, porting notes, and future Windows Release archives. Contains **zero proprietary source code**, **zero GPLv3 code**, and **zero secrets/passcodes**. |
+| `PhotoCullGeRE-Studio-Core` *(private Windows source repo)* | Private | Windows host compatibility layer (`win_host_compat/`), CUDA / TensorRT / Rust bridge source code, benchmark harnesses, and packaging specs. |
+| **[`Hastin-moe/PhotoCull-GeRE`](https://github.com/Hastin-moe/PhotoCull-GeRE)** | Public | Portable mobile (`3W–15W` iPadOS / iPhone Pro + Android) beta portal, GitHub Pages, privacy policy, and signed Android APK. |
+| **[`Hastin-moe/Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE)** | Public | Independent parallel low-power (`≤ 140W` Windows + macOS) desktop architecture & verification showcase. |
+| `GeRE-Film` *(upcoming public release)* | GPL-3.0-or-later | Standalone desktop Spectral Film Lab (Mac Metal + Win CUDA), strictly process-isolated via `Protocol v1.1+`. |
 
 ## Directory Overview
 
